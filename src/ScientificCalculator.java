@@ -1,33 +1,30 @@
+// 팩토리얼 기능을 추가한 계산기
 public class ScientificCalculator extends AdvancedCalculator {
 
-    // n! 계산 메서드
-    public int factorial() {
-        int n = num1; // 입력값 보존
+    // 팩토리얼을 계산
+    public long factorial(int n) {
 
+        // 음수일 경우 계산 불가
         if (n < 0) {
             System.out.println("음수는 팩토리얼을 계산할 수 없습니다.");
-            result = Integer.MAX_VALUE; // 에러 표준 처리
-            return result;
+            return 0;
         }
 
-        if (n == 0 || n == 1) {
-            result = 1;
-            num1 = n;
-            return result;
+        // 결과를 저장할 변수
+        long result = 1;
+
+        // 1부터 n까지 곱하기
+        for (int i = 1; i <= n; i++) {
+            result = result * i;
         }
 
-        int acc = 1;
-        for (int i = 2; i <= n; i++) {
-            setNumbers(acc, i);  // 부모 클래스의 메서드 사용
-            acc = multiply();    // AdvancedCalculator의 multiply() 호출
-        }
-
-        num1 = n; // 원래 입력 복원
-        result = acc;
+        // 계산 결과 반환
         return result;
     }
 
-    public void displayFactorial() {
-        System.out.println(num1 + "! = " + result);
+    // 결과를 출력
+    public void displayFactorial(int n) {
+        long result = factorial(n);
+        System.out.println(n + "! = " + result);
     }
 }

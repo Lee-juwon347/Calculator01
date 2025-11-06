@@ -1,41 +1,46 @@
-// TIP: 코드를 실행하려면 Shift + F10을 누르거나, 왼쪽 초록 ▶ 버튼을 클릭하세요.
+// 계산기  메인 클래스
 public class Main {
     public static void main(String[] args) {
 
-        // Calculator
+        // 기본 계산기
         Calculator basicCalc = new Calculator();
+
+        // 임의 숫자
         basicCalc.setNumbers(10, 5);
+
+        // 덧셈
         basicCalc.add();
         basicCalc.displayResult("+");
+
+        // 뺄셈
         basicCalc.subtract();
         basicCalc.displayResult("-");
 
-        // AdvancedCalculator
-        AdvancedCalculator advancedCalc = new AdvancedCalculator();
-        advancedCalc.setNumbers(20, 7);
-        advancedCalc.multiply();
-        advancedCalc.displayResult("*");
+        // 고급 계산기 만들기
+        AdvancedCalculator advCalc = new AdvancedCalculator();
 
-        advancedCalc.setNumbers(9, 3);
-        advancedCalc.divide();
-        advancedCalc.displayResult("/");
+        // 곱셈
+        advCalc.setNumbers(3, 4);
+        advCalc.multiply();
+        advCalc.displayResult("*");
 
-        // ScientificCalculator(팩토리얼 기능 추가)
+        // 나눗셈
+        advCalc.setNumbers(8, 2);
+        advCalc.divide();
+        advCalc.displayResult("/");
+
+
+
+        // 과학 계산기 (팩토리얼)
         ScientificCalculator sciCalc = new ScientificCalculator();
+        int n = 5; // 계산할 숫자
+        sciCalc.displayFactorial(n);
 
-        // 팩토리얼 예시 1: 5! = 120
-        sciCalc.setNumbers(5, 0);
-        sciCalc.factorial();
-        sciCalc.displayFactorial();
 
-        // 팩토리얼 예시 2: 0! = 1
-        sciCalc.setNumbers(0, 0);
-        sciCalc.factorial();
-        sciCalc.displayFactorial();
-
-        // 팩토리얼 예시 3: 음수 입력 시 예외 처리
-        sciCalc.setNumbers(-3, 0);
-        sciCalc.factorial();
-        sciCalc.displayFactorial();
+        // 원의 넓이 계산기
+        CircleCalculator circleCalc = new CircleCalculator();
+        double r = 10; // 반지름
+        double area = circleCalc.circleArea(r);
+        System.out.println("반지름 " + r + "의 원 넓이 = " + area);
     }
 }
